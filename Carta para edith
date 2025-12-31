@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta para Edith</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#eef6ff;
+    font-family: Arial, sans-serif;
+}
+.scene{
+    width:340px;
+    height:230px;
+    perspective:1000px;
+}
+.envelope{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:1s;
+    cursor:pointer;
+}
+.scene.open .envelope{
+    transform:rotateY(180deg);
+}
+.front,.back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:10px;
+    backface-visibility:hidden;
+    border:2px solid #6fa8dc;
+}
+.front{
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#3d85c6;
+    font-weight:bold;
+}
+.front::before{
+    content:"";
+    position:absolute;
+    width:0;height:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-top:120px solid #cfe2f3;
+    top:0;
+}
+.back{
+    background:white;
+    transform:rotateY(180deg);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+.back h2{
+    margin:0;
+    color:#3d85c6;
+}
+.hearts{
+    color:#6fa8dc;
+    font-size:22px;
+}
+.letter{
+    position:absolute;
+    top:10px;
+    left:5%;
+    width:90%;
+    height:360px;
+    background:white;
+    border-radius:10px;
+    padding:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+    transform:translateY(140px);
+    transition:1s;
+    overflow:auto;
+    animation:fadeIn 1.5s ease;
+}
+.scene.open .letter{
+    transform:translateY(-190px);
+}
+@keyframes fadeIn{
+    from{opacity:0}
+    to{opacity:1}
+}
+.letter img{
+    width:100%;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+.letter h3{
+    margin:5px 0;
+    color:#3d85c6;
+}
+.letter p{
+    font-size:13px;
+    line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene" onclick="this.classList.toggle('open')">
+  <div class="envelope">
+
+    <div class="front">Toca para abrir 💙</div>
+
+    <div class="back">
+        <h2>Edith</h2>
+        <div class="hearts">💙 💙 💙 💙 💙</div>
+    </div>
+
+    <div class="letter">
+        <!-- FOTO -->
+        <img src="edith.jpg" alt="Para Edith">
+
+        <!-- CARTA -->
+        <h3>Edith</h3>
+        <p>
+        Solo quería escribirte para decirte gracias por estar siempre ahí para mí.
+        Gracias por escucharme, por acompañarme y por estar presente incluso cuando
+        no sé muy bien qué decir. Tu apoyo y tu forma de ser significan muchísimo para mí.
+        </p>
+        <p>
+        Con el tiempo, sin darme cuenta, te fuiste convirtiendo en una persona muy importante
+        en mi vida. Hoy puedo decir con el corazón que eres mi mejor amiga. Me siento cómodo
+        contigo, me gusta hablar contigo y compartir momentos, risas y conversaciones que se quedan.
+        </p>
+        <p>
+        Quiero que sepas que te quiero mucho y que valoro de verdad tenerte en mi vida.
+        Tenerte cerca me da tranquilidad y alegría.
+        </p>
+        <p><strong>— Juan</strong></p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
